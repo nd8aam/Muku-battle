@@ -1,0 +1,466 @@
+[gd_scene format=3 uid="uid://c6tvhkhl3l320"]
+
+[ext_resource type="Script" uid="uid://ccqecn5w38isk" path="res://battle_scene.gd" id="1_fw8re"]
+[ext_resource type="FontFile" uid="uid://b8odpl3wdv0ho" path="res://assets/fonts/MPLUSRounded1c-Medium.ttf" id="1_j3x6a"]
+[ext_resource type="Texture2D" uid="uid://cqlcfo6m421vt" path="res://Attack.PNG" id="2_715r7"]
+[ext_resource type="Texture2D" uid="uid://37kbosbs5ssa" path="res://assets/background.PNG" id="2_f7bhn"]
+[ext_resource type="Texture2D" uid="uid://c2pf45akld526" path="res://assets/enemies/slime.png" id="2_rx3wi"]
+[ext_resource type="Texture2D" uid="uid://cpw0ha5fuykv3" path="res://assets/numbers/2.png" id="4_f7bhn"]
+[ext_resource type="Texture2D" uid="uid://b3ru84r0vtq68" path="res://assets/KingWarnigImage.PNG" id="4_lvpmx"]
+[ext_resource type="Texture2D" uid="uid://bn4alqug6rjp8" path="res://assets/numbers/3.png" id="5_wy2mt"]
+[ext_resource type="Texture2D" uid="uid://3750cs54gu6d" path="res://assets/numbers/4.png" id="6_3vhyp"]
+[ext_resource type="Texture2D" uid="uid://bvd0i25njaj10" path="res://assets/numbers/5.png" id="7_67y2d"]
+[ext_resource type="Texture2D" uid="uid://dt32yl0oo38xj" path="res://assets/numbers/6.png" id="8_pamyf"]
+[ext_resource type="Texture2D" uid="uid://buqoxop8jecq4" path="res://assets/numbers/1.png" id="8_tgk4g"]
+[ext_resource type="Texture2D" uid="uid://dct3dc4icwxqe" path="res://assets/numbers/7.png" id="9_lvpmx"]
+[ext_resource type="Texture2D" uid="uid://yr3bfjy4pxk0" path="res://assets/numbers/8.png" id="10_j3x6a"]
+[ext_resource type="Texture2D" uid="uid://cnxcl05adflp6" path="res://assets/numbers/9.png" id="11_tgk4g"]
+[ext_resource type="Texture2D" uid="uid://766v02h5g5ho" path="res://C.png" id="12_715r7"]
+[ext_resource type="Texture2D" uid="uid://b2tnebuhpl48w" path="res://assets/numbers/0.png" id="12_vmq30"]
+[ext_resource type="Texture2D" uid="uid://clf3qfe1ka7f2" path="res://assets/ClearImage.png" id="15_wy2mt"]
+[ext_resource type="Texture2D" uid="uid://n2lb0wqtgl1g" path="res://assets/StartPanel.PNG" id="16_67y2d"]
+[ext_resource type="Texture2D" uid="uid://bwnpunqkeqwvy" path="res://assets/StartButton.PNG" id="17_pamyf"]
+[ext_resource type="Texture2D" uid="uid://cyx78653ukmu" path="res://assets/Bosswarning.PNG" id="18_pamyf"]
+
+[sub_resource type="Theme" id="Theme_tgk4g"]
+default_font = ExtResource("1_j3x6a")
+
+[sub_resource type="Theme" id="Theme_j3x6a"]
+default_font = ExtResource("1_j3x6a")
+
+[sub_resource type="Theme" id="Theme_vmq30"]
+default_font = ExtResource("1_j3x6a")
+
+[sub_resource type="Theme" id="Theme_05lyd"]
+default_font = ExtResource("1_j3x6a")
+
+[sub_resource type="Animation" id="Animation_pamyf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StartButton:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.333, 0.333)]
+}
+
+[sub_resource type="Animation" id="Animation_lvpmx"]
+resource_name = "start_pulse"
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StartButton:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.333, 0.333), Vector2(0.3, 0.3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j3x6a"]
+_data = {
+&"RESET": SubResource("Animation_pamyf"),
+&"start_pulse": SubResource("Animation_lvpmx")
+}
+
+[sub_resource type="Animation" id="Animation_j3x6a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2, 0.2)]
+}
+
+[sub_resource type="Animation" id="Animation_tgk4g"]
+resource_name = "attack_pulse"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(0.25, 0.25), Vector2(0.2, 0.2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vmq30"]
+_data = {
+&"RESET": SubResource("Animation_j3x6a"),
+&"attack_pulse": SubResource("Animation_tgk4g")
+}
+
+[node name="BattleScene" type="Control" unique_id=2065902007]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_tgk4g")
+script = ExtResource("1_fw8re")
+
+[node name="DamageFlash" type="ColorRect" parent="." unique_id=1449453613]
+layout_mode = 0
+offset_left = -18.0
+offset_top = -29.0
+offset_right = 1396.0
+offset_bottom = 886.0
+color = Color(1, 0.2509804, 0.25882354, 0)
+
+[node name="ProgressLabel" type="Label" parent="." unique_id=2020530143]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 180.0
+offset_right = 234.0
+offset_bottom = 222.0
+theme_override_font_sizes/font_size = 30
+text = "たっせい：0 / 81"
+
+[node name="Background" type="TextureRect" parent="." unique_id=1910175968]
+modulate = Color(1, 1, 1, 0.25490198)
+layout_mode = 0
+offset_left = -209.0
+offset_top = -66.0
+offset_right = 1469.0
+offset_bottom = 817.0
+texture = ExtResource("2_f7bhn")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="EnemySprite" type="TextureRect" parent="." unique_id=92775500]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 124.0
+offset_right = 946.0
+offset_bottom = 706.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_rx3wi")
+
+[node name="EnemyHPBar" type="ProgressBar" parent="." unique_id=1484384410]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 79.0
+offset_right = 638.0
+offset_bottom = 119.0
+max_value = 10.0
+step = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="QuestionLabel" type="Label" parent="." unique_id=1332648075]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 516.0
+offset_right = 123.0
+offset_bottom = 653.0
+theme_override_font_sizes/font_size = 100
+
+[node name="AnswerDisplay" type="HBoxContainer" parent="." unique_id=691779154]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 508.0
+offset_right = 411.0
+offset_bottom = 548.0
+scale = Vector2(2, 2)
+
+[node name="PlayerHPLabel" type="Label" parent="." unique_id=1626582124]
+layout_mode = 0
+offset_left = 1000.0
+offset_right = 1040.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 80
+
+[node name="MissLabel" type="Label" parent="." unique_id=1926310273]
+visible = false
+layout_mode = 0
+offset_left = 31.000061
+offset_top = 233.0
+offset_right = 271.00006
+offset_bottom = 316.0
+theme_override_colors/font_color = Color(0.88269454, 0.07106548, 9.62615e-08, 1)
+theme_override_font_sizes/font_size = 60
+text = "ちがう！"
+
+[node name="EnemyNameLabel" type="Label" parent="." unique_id=1121832276]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 56.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 50
+
+[node name="DamageLabel" type="Label" parent="." unique_id=17341307]
+visible = false
+layout_mode = 0
+offset_left = 388.0
+offset_top = 71.0
+offset_right = 428.0
+offset_bottom = 167.0
+theme_override_font_sizes/font_size = 70
+
+[node name="DefeatCountLabel" type="Label" parent="." unique_id=1563883934]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 79.0
+offset_right = 46.0
+offset_bottom = 121.0
+theme_override_font_sizes/font_size = 30
+
+[node name="CorrectCountLabel" type="Label" parent="." unique_id=333513783]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 129.0
+offset_right = 46.0
+offset_bottom = 171.0
+theme_override_font_sizes/font_size = 30
+
+[node name="TimeBar" type="ProgressBar" parent="." unique_id=247651510]
+visible = false
+layout_mode = 0
+offset_left = 765.0
+offset_top = 146.0
+offset_right = 1042.0
+offset_bottom = 196.0
+step = 1.0
+show_percentage = false
+
+[node name="ClearPanel" type="Control" parent="." unique_id=684155244]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_j3x6a")
+
+[node name="ClearImage" type="TextureRect" parent="ClearPanel" unique_id=1383015765]
+layout_mode = 0
+offset_left = -140.0
+offset_top = -136.0
+offset_right = 1396.0
+offset_bottom = 888.0
+texture = ExtResource("15_wy2mt")
+
+[node name="ClearCorrectNumber" type="Label" parent="ClearPanel" unique_id=727502671]
+layout_mode = 0
+offset_left = 772.0
+offset_top = 335.0
+offset_right = 817.0
+offset_bottom = 472.0
+theme_override_font_sizes/font_size = 100
+
+[node name="ClearDefeatNumber" type="Label" parent="ClearPanel" unique_id=1420060997]
+layout_mode = 0
+offset_left = 776.0
+offset_top = 452.0
+offset_right = 821.0
+offset_bottom = 589.0
+theme_override_font_sizes/font_size = 100
+
+[node name="BackTitleButton" type="Button" parent="ClearPanel" unique_id=590405457]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="GameOverPanel" type="Control" parent="." unique_id=1882289469]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_vmq30")
+
+[node name="GmaeOverLabel" type="Label" parent="GameOverPanel" unique_id=109633874]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 136.0
+offset_right = 1156.0
+offset_bottom = 341.0
+theme_override_colors/font_color = Color(0.848845, 0.036306422, 3.080368e-06, 1)
+theme_override_font_sizes/font_size = 150
+text = "ゲームオーバー"
+
+[node name="GameOverCorrectNumber" type="Label" parent="GameOverPanel" unique_id=1355065677]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="GameOverDefeatNumber" type="Label" parent="GameOverPanel" unique_id=1402862192]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="RetryButton" type="Button" parent="GameOverPanel" unique_id=191503851]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 444.0
+offset_right = 824.0
+offset_bottom = 562.0
+theme_override_font_sizes/font_size = 80
+text = "タイトルへ"
+
+[node name="TitlePanel" type="Control" parent="." unique_id=1660595086]
+anchors_preset = 0
+offset_right = 1267.0
+offset_bottom = 728.0
+theme = SubResource("Theme_05lyd")
+
+[node name="TitleLogo" type="TextureRect" parent="TitlePanel" unique_id=1670189133]
+layout_mode = 0
+offset_left = 33.999985
+offset_top = -66.0
+offset_right = 1570.0
+offset_bottom = 958.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("16_67y2d")
+
+[node name="StartButton" type="TextureButton" parent="TitlePanel" unique_id=1730302087]
+layout_mode = 0
+offset_left = -207.00006
+offset_top = 71.99994
+offset_right = 1593.0
+offset_bottom = 1272.0
+scale = Vector2(0.333, 0.333)
+pivot_offset = Vector2(900, 600)
+texture_normal = ExtResource("17_pamyf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TitlePanel" unique_id=519947752]
+libraries/ = SubResource("AnimationLibrary_j3x6a")
+
+[node name="NumberButtons" type="GridContainer" parent="." unique_id=262112813]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 750.0
+offset_top = 200.0
+offset_right = 2390.0
+offset_bottom = 2829.9998
+scale = Vector2(0.2, 0.2)
+columns = 3
+
+[node name="Num1" type="TextureButton" parent="NumberButtons" unique_id=1187882833]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("8_tgk4g")
+
+[node name="Num2" type="TextureButton" parent="NumberButtons" unique_id=1799524514]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("4_f7bhn")
+
+[node name="Num3" type="TextureButton" parent="NumberButtons" unique_id=1137816121]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("5_wy2mt")
+
+[node name="Num4" type="TextureButton" parent="NumberButtons" unique_id=1719729730]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("6_3vhyp")
+
+[node name="Num5" type="TextureButton" parent="NumberButtons" unique_id=2052581303]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("7_67y2d")
+
+[node name="Num6" type="TextureButton" parent="NumberButtons" unique_id=834611852]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("8_pamyf")
+
+[node name="Num7" type="TextureButton" parent="NumberButtons" unique_id=1033800910]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("9_lvpmx")
+
+[node name="Num8" type="TextureButton" parent="NumberButtons" unique_id=961458988]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("10_j3x6a")
+
+[node name="Num9" type="TextureButton" parent="NumberButtons" unique_id=1088533129]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("11_tgk4g")
+
+[node name="Num0" type="TextureButton" parent="NumberButtons" unique_id=1645235207]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("12_vmq30")
+
+[node name="BossWarningImage" type="TextureRect" parent="." unique_id=840148729]
+visible = false
+layout_mode = 0
+offset_left = -127.0
+offset_top = -104.0
+offset_right = 1409.0
+offset_bottom = 920.0
+mouse_filter = 2
+texture = ExtResource("18_pamyf")
+
+[node name="KingWarningImage" type="TextureRect" parent="." unique_id=326824186]
+visible = false
+layout_mode = 0
+offset_left = -147.0
+offset_top = -57.0
+offset_right = 1389.0
+offset_bottom = 967.0
+texture = ExtResource("4_lvpmx")
+
+[node name="AttackButton" type="TextureButton" parent="." unique_id=2108734307]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 344.0
+offset_top = 117.00003
+offset_right = 1880.0
+offset_bottom = 1141.0
+scale = Vector2(0.2, 0.2)
+pivot_offset = Vector2(768, 512)
+mouse_force_pass_scroll_events = false
+texture_normal = ExtResource("2_715r7")
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1649507176]
+root_node = NodePath("../AttackButton")
+libraries/ = SubResource("AnimationLibrary_vmq30")
+
+[node name="ClearButton" type="TextureButton" parent="." unique_id=2047366505]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 585.0
+offset_right = 1526.0
+offset_bottom = 1296.0
+scale = Vector2(0.17, 0.17)
+texture_normal = ExtResource("12_715r7")
+
+[connection signal="pressed" from="ClearPanel/BackTitleButton" to="." method="_on_back_title_button_pressed"]
+[connection signal="pressed" from="GameOverPanel/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="TitlePanel/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="NumberButtons/Num1" to="." method="_on_num_1_pressed"]
+[connection signal="pressed" from="NumberButtons/Num2" to="." method="_on_num_2_pressed"]
+[connection signal="pressed" from="NumberButtons/Num3" to="." method="_on_num_3_pressed"]
+[connection signal="pressed" from="NumberButtons/Num4" to="." method="_on_num_4_pressed"]
+[connection signal="pressed" from="NumberButtons/Num5" to="." method="_on_num_5_pressed"]
+[connection signal="pressed" from="NumberButtons/Num6" to="." method="_on_num_6_pressed"]
+[connection signal="pressed" from="NumberButtons/Num7" to="." method="_on_num_7_pressed"]
+[connection signal="pressed" from="NumberButtons/Num8" to="." method="_on_num_8_pressed"]
+[connection signal="pressed" from="NumberButtons/Num9" to="." method="_on_num_9_pressed"]
+[connection signal="pressed" from="NumberButtons/Num0" to="." method="_on_num_0_pressed"]
+[connection signal="pressed" from="AttackButton" to="." method="_on_attack_button_pressed"]
+[connection signal="pressed" from="ClearButton" to="." method="_on_clear_button_pressed"]
